@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "User statistics and progress properties",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "school": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "username", "xp", "level", "streak", "totalQuestions", "createdAt"]
+    },
+    "friendship": {
+      "title": "Friendship",
+      "description": "Friend requests and accepted friendships between users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderLevel": { "type": "integer" },
+        "senderXp": { "type": "integer" },
+        "receiverId": { "type": "string" },
+        "receiverUsername": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "senderId", "senderUsername", "receiverId", "receiverUsername", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Stores user profiles and stats"
+    },
+    "/friendships/{friendshipId}": {
+      "schema": "friendship",
+      "description": "Stores friendships and friend requests"
+    }
+  }
+}

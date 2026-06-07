@@ -1,0 +1,6 @@
+{
+  "name": "NetMind LGS AI Koç",
+  "description": "LGS Öğrencileri İçin AI Destekli Sınav Koçu, Net Analizi ve Çalışma Planlayıcısı",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

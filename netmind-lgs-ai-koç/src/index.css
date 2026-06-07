@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;950&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --theme-accent-light: #a5b4fc;
+  --theme-accent: #6366f1;
+  --theme-accent-hover: #4f46e5;
+  --theme-accent-glow: rgba(99, 102, 241, 0.4);
+  --bg-glow-1: rgba(99, 102, 241, 0.12);
+  --bg-glow-2: rgba(124, 58, 237, 0.08);
+}
+
+:root.theme-indigo {
+  --theme-accent-light: #a5b4fc;
+  --theme-accent: #6366f1;
+  --theme-accent-hover: #4f46e5;
+  --theme-accent-glow: rgba(99, 102, 241, 0.4);
+  --bg-glow-1: rgba(99, 102, 241, 0.12);
+  --bg-glow-2: rgba(124, 58, 237, 0.08);
+}
+
+:root.theme-emerald {
+  --theme-accent-light: #86efac;
+  --theme-accent: #10b981;
+  --theme-accent-hover: #059669;
+  --theme-accent-glow: rgba(16, 185, 129, 0.4);
+  --bg-glow-1: rgba(16, 185, 129, 0.12);
+  --bg-glow-2: rgba(4, 120, 87, 0.08);
+}
+
+:root.theme-amber {
+  --theme-accent-light: #fde047;
+  --theme-accent: #f59e0b;
+  --theme-accent-hover: #d97706;
+  --theme-accent-glow: rgba(245, 158, 11, 0.4);
+  --bg-glow-1: rgba(245, 158, 11, 0.12);
+  --bg-glow-2: rgba(180, 83, 9, 0.08);
+}
+
+:root.theme-rose {
+  --theme-accent-light: #fca5a5;
+  --theme-accent: #f43f5e;
+  --theme-accent-hover: #e11d48;
+  --theme-accent-glow: rgba(244, 63, 94, 0.4);
+  --bg-glow-1: rgba(244, 63, 94, 0.12);
+  --bg-glow-2: rgba(190, 18, 60, 0.08);
+}
+
+:root.theme-teal {
+  --theme-accent-light: #99f6e4;
+  --theme-accent: #14b8a6;
+  --theme-accent-hover: #0d9488;
+  --theme-accent-glow: rgba(20, 184, 166, 0.4);
+  --bg-glow-1: rgba(20, 184, 166, 0.12);
+  --bg-glow-2: rgba(15, 118, 110, 0.08);
+}
+
+:root.theme-violet {
+  --theme-accent-light: #d8b4fe;
+  --theme-accent: #8b5cf6;
+  --theme-accent-hover: #7c3ded;
+  --theme-accent-glow: rgba(139, 92, 246, 0.4);
+  --bg-glow-1: rgba(139, 92, 246, 0.12);
+  --bg-glow-2: rgba(109, 40, 217, 0.08);
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-indigo-300: var(--theme-accent-light);
+  --color-indigo-400: var(--theme-accent);
+  --color-indigo-500: var(--theme-accent);
+  --color-indigo-600: var(--theme-accent-hover);
+  --color-indigo-550: var(--theme-accent-hover);
+}
+
+/* Global design setups */
+body {
+  background-color: #020617 !important; /* bg-slate-950 */
+  background-image: 
+    radial-gradient(at 10% 10%, var(--bg-glow-1) 0px, transparent 50%),
+    radial-gradient(at 90% 90%, var(--bg-glow-2) 0px, transparent 50%),
+    radial-gradient(at 50% 10%, rgba(6, 182, 212, 0.03) 0px, transparent 40%) !important;
+  background-attachment: fixed;
+  color: #f1f5f9; /* text-slate-100 */
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-accent-glow);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
+}
+
+/* Custom Keyframe Animations utilities */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(5deg); }
+  80% { transform: rotate(-5deg); }
+}
+
+@keyframes scale-up {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Utility classes mapping */
+.animate-confettiFall {
+  animation: confetti-fall 4.5s linear forwards;
+}
+
+.animate-swing {
+  animation: swing 0.8s ease-in-out;
+}
+
+.animate-scaleUp {
+  animation: scale-up 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Checkered background utility for Space Race finishing lines */
+.bg-checkered {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #ffffff 25%,
+    transparent 25%,
+    transparent 75%,
+    #ffffff 75%,
+    #ffffff
+  ), repeating-linear-gradient(
+    45deg,
+    #ffffff 25%,
+    #000000 25%,
+    #000000 75%,
+    #ffffff 75%,
+    #ffffff
+  );
+  background-position: 0 0, 10px 10px;
+  background-size: 20px 20px;
+}
